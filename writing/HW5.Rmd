@@ -9,6 +9,11 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(forcats)
+library(tigris)
+library(sf)
+library(dplyr)
+library(ggplot2)
+
 ```
 
 ``` {r}
@@ -29,4 +34,10 @@ la_murders %>%
 
 #highest homicide races = Hispanic, Black, White
 
+ca_cities <- places(state = "CA", year = 2026)
+la_boundaries <- ca_cities %>% 
+  filter(NAME == "Los Angeles")
+
+county_tracts <- tracts(state = "CA", county = "Los Angeles", year = 2025)
+la_tracts <- st_filter(county_tracts, la_boundaries)
 ```
