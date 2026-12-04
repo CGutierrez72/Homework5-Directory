@@ -18,4 +18,15 @@ list.files("data")
 
 ``` {r}
 homicides <- read_csv("https://raw.githubusercontent.com/washingtonpost/data-homicides/refs/heads/master/homicide-data.csv")
+
+la_murders <- homicides %>% 
+  filter(state == "CA",
+         city == "Los Angeles")
+
+la_murders %>% 
+  group_by(victim_race) %>% 
+  count()
+
+#highest homicide races = Hispanic, Black, White
+
 ```
