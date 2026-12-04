@@ -7,9 +7,15 @@ output: html_document
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(forcats)
 ```
 
 ``` {r}
 getwd()
 list.files("data")
+```
+
+``` {r}
+homicides <- read_csv("https://raw.githubusercontent.com/washingtonpost/data-homicides/refs/heads/master/homicide-data.csv")
 ```
