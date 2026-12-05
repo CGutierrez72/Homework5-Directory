@@ -13,6 +13,7 @@ library(tigris)
 library(sf)
 library(dplyr)
 library(ggplot2)
+library(plotly)
 
 ```
 
@@ -40,6 +41,8 @@ la_boundaries <- ca_cities %>%
 
 county_tracts <- tracts(state = "CA", county = "Los Angeles", year = 2025)
 la_tracts <- st_filter(county_tracts, la_boundaries)
+la_tracts <- st_transform(la_tracts, st_crs(la_boundaries))
+la_tracts_clipped <- st_intersection(la_tracts, la_boundaries)
 ```
 
 ``` {r}
@@ -52,12 +55,10 @@ sf_murder <- st_as_sf(la_murders,
                       crs = 4326)
 
 
-ggplot() +
-  geom_sf(data = ca_cities, fill = "gray90", color = "gray70") +
-  geom_sf(data = la_boundaries, fill = "gray", color = "black") +
-  geom_sf(data = la_tracts, fill = NA, color = "blue") +
-  geom_sf(data = sf_murder, aes(color = victim_race), alpha = 0.5)+
+la_murder_plot <- ggplot() +
+  geom_sf(data = la_boundaries, fill = "gray90", color = "black", linewidth = 0.9) +
+  geom_sf(data = la_tracts_clipped, fill = NA, color = "gray", linewidth = 0.3) +
+  geom_sf(data = sf_murder, aes(color = victim_race), size = 0.5, alpha = 0.3)+
   theme_minimal()
   
-
 ```
