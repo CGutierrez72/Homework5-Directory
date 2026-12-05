@@ -53,8 +53,10 @@ sf_murder <- st_as_sf(la_murders,
 
 
 ggplot() +
+  geom_sf(data = ca_cities, fill = "gray90", color = "gray70") +
   geom_sf(data = la_boundaries, fill = "gray", color = "black") +
-  geom_sf(data = sf_murder, aes(color = victim_race))+
+  geom_sf(data = la_tracts, fill = NA, color = "blue") +
+  geom_sf(data = sf_murder, aes(color = victim_race), alpha = 0.5)+
   theme_minimal()
   
 
