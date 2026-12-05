@@ -13,8 +13,6 @@ library(tigris)
 library(sf)
 library(dplyr)
 library(ggplot2)
-library(plotly)
-
 ```
 
 ``` {r}
@@ -34,26 +32,32 @@ la_murders %>%
   count()
 
 #highest homicide races = Hispanic, Black, White
-
-ca_cities <- places(state = "CA", year = 2026)
-la_boundaries <- ca_cities %>% 
-  filter(NAME == "Los Angeles")
-
-county_tracts <- tracts(state = "CA", county = "Los Angeles", year = 2025)
-la_tracts <- st_filter(county_tracts, la_boundaries)
-la_tracts <- st_transform(la_tracts, st_crs(la_boundaries))
-la_tracts_clipped <- st_intersection(la_tracts, la_boundaries)
-```
-
-``` {r}
 la_murders <- la_murders %>% 
  mutate(victim_race = as.factor(victim_race)) %>% 
   mutate(victim_race = fct_lump_n(victim_race, n = 3))
 
+```
+
+``` {r}
+ca_cities <- places(state = "CA", year = 2026)
+
+la_boundaries <- ca_cities %>% 
+  filter(NAME == "Los Angeles")
+
+county_tracts <- tracts(state = "CA", county = "Los Angeles", year = 2025)
+
+la_tracts <- st_filter(county_tracts, la_boundaries)
+
+la_tracts <- st_transform(la_tracts, st_crs(la_boundaries))
+
+la_tracts_clipped <- st_intersection(la_tracts, la_boundaries)
+
 sf_murder <- st_as_sf(la_murders,
                       coords = c("lon", "lat"),
                       crs = 4326)
+```
 
+``` {r}
 ggplot() +
   geom_sf(data = la_boundaries,
           fill = "gray90",
