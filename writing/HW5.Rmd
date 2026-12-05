@@ -41,3 +41,15 @@ la_boundaries <- ca_cities %>%
 county_tracts <- tracts(state = "CA", county = "Los Angeles", year = 2025)
 la_tracts <- st_filter(county_tracts, la_boundaries)
 ```
+
+``` {r}
+la_murders <- la_murders %>% 
+ mutate(victim_race = as.factor(victim_race)) %>% 
+  mutate(victim_race = fct_lump_n(victim_race, n = 3))
+
+sf_murder <- st_as_sf(la_murders,
+                      coords = c("lat", "lon"),
+                      crs = 4326)
+
+
+```
