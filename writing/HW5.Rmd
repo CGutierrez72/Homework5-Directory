@@ -48,8 +48,14 @@ la_murders <- la_murders %>%
   mutate(victim_race = fct_lump_n(victim_race, n = 3))
 
 sf_murder <- st_as_sf(la_murders,
-                      coords = c("lat", "lon"),
+                      coords = c("lon", "lat"),
                       crs = 4326)
 
+
+ggplot() +
+  geom_sf(data = la_boundaries, fill = "gray", color = "black") +
+  geom_sf(data = sf_murder, aes(color = victim_race))+
+  theme_minimal()
+  
 
 ```
