@@ -2,11 +2,18 @@
 title: "HW5 Markdown"
 author: "Christian Gutierrez"
 date: "2026-11-11"
-output: html_document
+output:
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE,
+                      warning = FALSE,
+                      message = FALSE,
+                      fig.width = 7,
+                      fig.height = 6,
+                      fig.align = "center")
 library(tidyverse)
 library(forcats)
 library(tigris)
@@ -19,6 +26,8 @@ library(ggplot2)
 getwd()
 list.files("data")
 ```
+
+I've chosen choice 1:
 
 ``` {r}
 homicides <- read_csv("https://raw.githubusercontent.com/washingtonpost/data-homicides/refs/heads/master/homicide-data.csv")
@@ -57,7 +66,9 @@ sf_murder <- st_as_sf(la_murders,
                       crs = 4326)
 ```
 
-``` {r}
+
+
+``` {r, echo = FALSE}
 ggplot() +
   geom_sf(data = la_boundaries,
           fill = "gray90",
