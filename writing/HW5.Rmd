@@ -54,11 +54,24 @@ sf_murder <- st_as_sf(la_murders,
                       coords = c("lon", "lat"),
                       crs = 4326)
 
-
-la_murder_plot <- ggplot() +
-  geom_sf(data = la_boundaries, fill = "gray90", color = "black", linewidth = 0.9) +
-  geom_sf(data = la_tracts_clipped, fill = NA, color = "gray", linewidth = 0.3) +
-  geom_sf(data = sf_murder, aes(color = victim_race), size = 0.5, alpha = 0.3)+
-  theme_minimal()
+ggplot() +
+  geom_sf(data = la_boundaries,
+          fill = "gray90",
+          color = "black",
+          linewidth = 0.6) +
+  geom_sf(data = la_tracts_clipped,
+          fill = NA,
+          color = "gray",
+          linewidth = 0.3) +
+  geom_sf(data = sf_murder,
+          aes(color = victim_race),
+          size = 0.7, alpha = 0.5) +
+  scale_color_discrete(name = "Victim Race") +
+  theme_minimal() +
+  facet_wrap(~ disposition) +
+  labs(title = "Murders in the City of Los Angeles", 
+       x = "Longitude",
+       y = "Latitude",
+       subtitle = "Subdivisions show census tracts within city boundaries")
   
 ```
